@@ -1,20 +1,17 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 :root {
   color-scheme: light;
   --paper: #f4f1eb;
   --ink: #1d201c;
   --muted: #77786f;
-  --line: #d7d4cb;
   --accent: #e56743;
   --frame: #242622;
   --mono: 'DM Mono', monospace;
   --sans: 'DM Sans', sans-serif;
-  --serif: 'Playfair Display', Georgia, serif;
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
 body {
   margin: 0;
   background: var(--paper);
@@ -23,42 +20,22 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; }
-.topbar {
-  height: 76px;
-  padding: 0 clamp(22px, 5.5vw, 88px);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid var(--line);
+main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(28px, 5vw, 64px) clamp(22px, 8vw, 124px) 0;
 }
-.wordmark {
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: .12em;
-}
-.wordmark span { color: var(--accent); font-size: 9px; vertical-align: top; margin-left: 3px; }
-.top-link { text-decoration: none; font-size: 12px; font-weight: 600; }
-.top-link span { color: var(--accent); margin-left: 7px; font-size: 16px; }
-main { max-width: 1440px; margin: 0 auto; padding: 0 clamp(22px, 8vw, 124px); }
-.intro { padding: clamp(72px, 11vw, 150px) 0 74px; }
-.eyebrow, .section-label, .toolbar-title, .toolbar-hint, .control-caption, .site-footer {
+.section-label, .toolbar-hint, .control-caption {
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: .12em;
 }
-.eyebrow { display: flex; align-items: center; gap: 9px; margin: 0 0 25px; color: var(--muted); }
-.eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-h1 { margin: 0; font-size: clamp(62px, 9.5vw, 132px); line-height: .88; letter-spacing: -.075em; font-weight: 500; }
-h1 em { font-family: var(--serif); font-weight: 500; letter-spacing: -.07em; }
-.intro-copy { margin: 27px 0 0; color: #62645d; font-size: 15px; }
-.viewer-section { padding-bottom: 94px; }
+.viewer-section { padding-bottom: 48px; }
 .viewer-heading { display: flex; justify-content: space-between; align-items: center; padding-bottom: 13px; }
 .section-label { color: var(--muted); }
 .page-indicator { font-family: var(--mono); font-size: 11px; color: var(--muted); }
 .viewer-frame { background: var(--frame); padding: 0 24px 20px; box-shadow: 0 24px 60px #25251f18; }
 .viewer-toolbar { min-height: 48px; display: flex; justify-content: space-between; align-items: center; color: #c6c4bb; }
-.toolbar-title { font-size: 9px; }
 .toolbar-hint { font-size: 9px; letter-spacing: .04em; color: #85867d; }
 .spread-wrap { height: min(64vw, 690px); min-height: 360px; position: relative; display: flex; justify-content: center; align-items: center; overflow: hidden; background: #d9d6ce; }
 .spread { display: flex; justify-content: center; align-items: center; gap: 1px; height: 100%; max-width: 100%; }
@@ -78,18 +55,12 @@ h1 em { font-family: var(--serif); font-weight: 500; letter-spacing: -.07em; }
 .document-links { display: flex; gap: 22px; white-space: nowrap; }
 .document-links a { color: var(--ink); text-decoration: none; font-size: 12px; font-weight: 600; }
 .document-links a span { color: var(--accent); margin-left: 4px; }
-.site-footer { min-height: 78px; padding: 0 clamp(22px, 5.5vw, 88px); border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 9px; }
-
 @media (max-width: 640px) {
-  .topbar { height: 64px; }
-  .intro { padding-top: 78px; padding-bottom: 56px; }
-  .intro-copy { max-width: 270px; line-height: 1.6; }
-  .viewer-section { padding-bottom: 62px; }
+  .viewer-section { padding-bottom: 36px; }
   .viewer-frame { padding: 0 12px 12px; }
   .viewer-toolbar { min-height: 42px; }
   .toolbar-hint { display: none; }
   .spread-wrap { height: 70vw; min-height: 250px; }
   .viewer-controls { height: 59px; }
   .viewer-footer { align-items: flex-start; flex-direction: column; padding: 11px 0 0; }
-  .site-footer { gap: 12px; font-size: 8px; }
 }

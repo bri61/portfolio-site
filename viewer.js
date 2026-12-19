@@ -15,13 +15,24 @@ const nextButton = document.querySelector('#next');
 const downloadLink = document.querySelector('#download-link');
 const openLink = document.querySelector('#open-link');
 let documentPdf;
-let firstPage = 1;
+let spreads = [];
+let spreadIndex = 0;
 let renderTasks = [];
 let renderVersion = 0;
 
 function setMessage(text, isError = false) {
   message.textContent = text;
   message.classList.toggle('error', isError);
+  message.hidden = text.length === 0;
+}
+
+function getSpreads(pageCount) {
+  const result = [[1]];
+  for (let page = 2; page < pageCount; page += 2) {
+    result.push(page + 1 < pageCount ? [page, page + 1] : [page]);
+  }
+  if (pageCount > 1) result.push([pageCount]);
+  return result;
 }
 
 async function renderPage(pageNumber, canvas, maxWidth, maxHeight, version) {
@@ -51,39 +62,40 @@ async function showSpread() {
   renderTasks.forEach(task => task.cancel());
   renderTasks = [];
   const pageCount = documentPdf.numPages;
-  const secondPage = firstPage + 1;
-  rightSlot.hidden = secondPage > pageCount;
-  previousButton.disabled = firstPage === 1;
-  nextButton.disabled = secondPage >= pageCount;
-  indicator.textContent = `${firstPage}${secondPage <= pageCount ? `–${secondPage}` : ''} / ${pageCount}`;
+  const currentPages = spreads[spreadIndex];
+  rightSlot.hidden = currentPages.length < 2;
+  previousButton.disabled = spreadIndex === 0;
+  nextButton.disabled = spreadIndex === spreads.length - 1;
+  indicator.textContent = `${currentPages[0]}${currentPages.length === 2 ? `–${currentPages[1]}` : ''} / ${pageCount}`;
   loadingState.hidden = false;
   loadingState.textContent = 'Turning the pages…';
 
   const gap = 1;
-  const maxWidth = Math.max(100, (spreadWrap.clientWidth - gap) / (secondPage <= pageCount ? 2 : 1));
+  const maxWidth = Math.max(100, (spreadWrap.clientWidth - gap) / currentPages.length);
   const maxHeight = Math.max(100, spreadWrap.clientHeight);
   try {
-    const pages = [renderPage(firstPage, leftCanvas, maxWidth, maxHeight, version)];
-    if (secondPage <= pageCount) pages.push(renderPage(secondPage, rightCanvas, maxWidth, maxHeight, version));
-    await Promise.all(pages);
+    const renderPromises = currentPages.map((pageNumber, index) =>
+      renderPage(pageNumber, index === 0 ? leftCanvas : rightCanvas, maxWidth, maxHeight, version)
+    );
+    await Promise.all(renderPromises);
     if (version === renderVersion) loadingState.hidden = true;
   } catch (error) {
     if (error?.name === 'RenderingCancelledException' || version !== renderVersion) return;
     loadingState.hidden = false;
     loadingState.textContent = 'This PDF page could not be displayed. Try opening or downloading the PDF instead.';
-    setMessage(`Could not render page ${firstPage}: ${error.message}`, true);
+    setMessage(`Could not render page ${currentPages[0]}: ${error.message}`, true);
   }
 }
 
 previousButton.addEventListener('click', () => {
-  if (firstPage > 1) {
-    firstPage = Math.max(1, firstPage - 2);
+  if (spreadIndex > 0) {
+    spreadIndex -= 1;
     showSpread();
   }
 });
 nextButton.addEventListener('click', () => {
-  if (firstPage + 1 < documentPdf.numPages) {
-    firstPage += 2;
+  if (spreadIndex < spreads.length - 1) {
+    spreadIndex += 1;
     showSpread();
   }
 });
@@ -94,13 +106,12 @@ document.addEventListener('keydown', event => {
 window.addEventListener('resize', () => {
   if (documentPdf) showSpread();
 });
-document.querySelector('#year').textContent = new Date().getFullYear();
-
 try {
   documentPdf = await pdfjsLib.getDocument(pdfUrl).promise;
+  spreads = getSpreads(documentPdf.numPages);
   downloadLink.hidden = false;
   openLink.hidden = false;
-  setMessage('Portfolio ready. Use the arrows or ← → keys to browse.');
+  setMessage('');
   await showSpread();
 } catch (error) {
   loadingState.textContent = 'Your portfolio PDF will appear here.';
