@@ -14,6 +14,6 @@ The viewer pairs PDF pages 1–2, 3–4, and so on. If your PDF has an odd numbe
 
 In the repository, open **Settings → Pages** and set the build and deployment source to **GitHub Actions**. The workflow in `.github/workflows/pages.yml` deploys each push to `main`. Once the first deployment finishes, the Pages settings show the published URL.
 
-## Use a custom domain
+## Custom domain
 
-In **Settings → Pages**, enter your custom domain and follow GitHub's DNS instructions for your domain registrar. Add the DNS records GitHub requests before enabling **Enforce HTTPS**. The domain is intentionally not set in this repository yet; add a `CNAME` file containing the exact domain after you choose it.
+This repository is configured for `briannaozuna.com` with a `CNAME` file. In **Settings → Pages**, enter `briannaozuna.com` as the custom domain. At your domain registrar, point the apex domain to GitHub Pages using the A records listed in GitHub's custom-domain instructions. DNS changes can take time to propagate; enable **Enforce HTTPS** after GitHub verifies the domain.
