@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f4f1eb">
+    <meta name="description" content="A portfolio of selected work.">
+    <title>Portfolio — Selected Work</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="viewer.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="wordmark" href="./" aria-label="Portfolio home">PORTFOLIO<span>®</span></a>
+      <a class="top-link" href="#viewer">Explore the work <span aria-hidden="true">↘</span></a>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> SELECTED WORK</p>
+        <h1 id="page-title">Ideas made<br><em>visible.</em></h1>
+        <p class="intro-copy">A collection of work, in a format made to be explored.</p>
+      </section>
+
+      <section class="viewer-section" id="viewer" aria-label="Portfolio PDF viewer">
+        <div class="viewer-heading">
+          <span class="section-label">PORTFOLIO / PDF</span>
+          <span id="page-indicator" class="page-indicator" aria-live="polite">—</span>
+        </div>
+
+        <div class="viewer-frame">
+          <div class="viewer-toolbar">
+            <span class="toolbar-title">THE PORTFOLIO</span>
+            <span class="toolbar-hint">Use the arrows to turn the pages</span>
+          </div>
+          <div class="spread-wrap">
+            <div class="spread" id="spread" aria-label="Two-page portfolio spread">
+              <div class="page-slot" id="left-slot"><canvas id="left-page" aria-label="Left page"></canvas></div>
+              <div class="page-slot" id="right-slot"><canvas id="right-page" aria-label="Right page"></canvas></div>
+            </div>
+            <div class="loading-state" id="loading-state" role="status">Preparing the portfolio…</div>
+          </div>
+          <div class="viewer-controls">
+            <button class="arrow-button" id="previous" type="button" aria-label="Previous spread" disabled><span aria-hidden="true">←</span></button>
+            <span class="control-caption">TURN THE PAGE</span>
+            <button class="arrow-button" id="next" type="button" aria-label="Next spread" disabled><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+
+        <div class="viewer-footer">
+          <p id="viewer-message" class="viewer-message" role="status">Loading portfolio.pdf…</p>
+          <div class="document-links">
+            <a id="download-link" href="portfolio.pdf" download hidden>Download PDF <span aria-hidden="true">↓</span></a>
+            <a id="open-link" href="portfolio.pdf" target="_blank" rel="noopener" hidden>Open PDF <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>MADE TO BE READ, NOT JUST SCROLLED.</span>
+      <span>© <span id="year"></span> PORTFOLIO</span>
+    </footer>
+  </body>
+</html>
